@@ -2,7 +2,7 @@
 
 # ✦ Quran App ✦
 
-### কুরআন শিক্ষা — Quran reading for Bangla beginners, step by step: **Qaida → Amma Para → Full Quran**
+### Quran reading for Bangla beginners, step by step: **Qaida → Amma Para → Full Quran**
 
 [![Live](https://img.shields.io/badge/🌐_Live-quran--app--bn.vercel.app-0B4F4A?style=for-the-badge)](https://quran-app-bn.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=next.js)](https://nextjs.org)
@@ -13,7 +13,7 @@
 
 **Live site:** https://quran-app-bn.vercel.app ·
 **Repository:** https://github.com/Sunjid-Ahmed/quran-app ·
-**বাংলা:** [README_BN.md](README_BN.md)
+**Bangla:** [README_BN.md](README_BN.md)
 
 A free, Bangla-interface web app that teaches Quran reading from the very
 first letter: Qaida lessons (letters, harakat, tanween, sukoon, madd,
@@ -35,13 +35,13 @@ meaning, and progress that syncs across devices.
     </td>
     <td align="center" width="50%">
       <img src="docs/screenshots/quran-tabs.png" alt="Full Quran browsing" /><br />
-      <sub><b>Full Quran</b> — সূরা / বিষয় / পারা tabs, search, Makki–Madani filter</sub>
+      <sub><b>Full Quran</b> — Surah / Topic / Para tabs, search, Makki–Madani filter</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="docs/screenshots/reader-playing.png" alt="Surah reader playing" /><br />
-      <sub><b>Surah reader</b> — IndoPak text, উচ্চারণ + অর্থ toggles, active ayah glow</sub>
+      <sub><b>Surah reader</b> — IndoPak text, pronunciation + meaning toggles, active ayah glow</sub>
     </td>
     <td align="center" width="50%">
       <img src="docs/screenshots/mini-player.png" alt="Global mini player on dashboard" /><br />
@@ -68,26 +68,26 @@ meaning, and progress that syncs across devices.
 | --- | --- |
 | 📖 **Qaida** | Step-by-step lessons — letters & shapes, makhraj, harakat, tanween, sukoon, madd, tashdeed, basic tajweed — with quizzes, lesson unlocking and weak-letter revision |
 | 🌙 **Amma Para** | Al-Fatiha + Juz 30 surahs in a beginner-friendly reader |
-| 🕌 **Full Quran** | All 114 surahs organised **সূরা অনুসারে** (search, Makki/Madani filter), **বিষয় অনুসারে** (8 topic collections: নামাজ ও দোয়া, ধৈর্য ও সান্ত্বনা, নবীদের কাহিনি, আখিরাত, পরিবার ও সমাজ, সৃষ্টি ও প্রকৃতি, ঈমান ও তাওহীদ, ছোট সূরা) and **পারা অনুসারে** (30 juz) |
+| 🕌 **Full Quran** | All 114 surahs organised **by surah** (search, Makki/Madani filter), **by topic** (8 topic collections: prayer & dua, patience & comfort, stories of the prophets, the afterlife, family & society, creation & nature, faith & tawhid, short surahs) and **by para** (30 juz) |
 | 🔊 **Real qari audio** | Per-ayah mp3 via Quran.com (7 reciters, see below), tap any word to hear it, word highlight follows the recitation |
 | ▶️ **Global mini player** | Start a surah, navigate anywhere — dashboard included — and the top bar keeps showing the surah, ayah and progress with ⏮ ▶/⏸ ⏭ ✕; auto-play advances ayah by ayah across pages; tap the title to return to the exact ayah |
-| 📜 **Auto line-wise scroll** | The playing ayah smoothly scrolls to screen centre; manual scrolling pauses it briefly, then it returns to the playing line (a floating “চলমান লাইনে ফিরুন” button appears when the active ayah is off-screen); `prefers-reduced-motion` respected |
-| ⏸️ **Instant pause/resume** | Same audio element, no re-buffering or stutter; Space bar works app-wide; repeat ১/৩/৫/১০ বার, slow speed, full-surah auto-play |
-| 🔤 **Bangla pronunciation** | Helper উচ্চারণ under every word, every ayah and every Qaida line |
-| 📝 **Bangla meaning** | Word-by-word meaning plus full ayah translation (মুহিউদ্দীন খান) |
-| 🎚️ **Display toggles** | Sticky উচ্চারণ সহ/ছাড়া and অর্থ সহ/ছাড়া switches, remembered between visits (Qaida pages show pronunciation only) |
+| 📜 **Auto line-wise scroll** | The playing ayah smoothly scrolls to screen centre; manual scrolling pauses it briefly, then it returns to the playing line (a floating "return to current line" button appears when the active ayah is off-screen); `prefers-reduced-motion` respected |
+| ⏸️ **Instant pause/resume** | Same audio element, no re-buffering or stutter; Space bar works app-wide; repeat 1/3/5/10 times, slow speed, full-surah auto-play |
+| 🔤 **Bangla pronunciation** | Helper pronunciation under every word, every ayah and every Qaida line |
+| 📝 **Bangla meaning** | Word-by-word meaning plus full ayah translation (Muhiuddin Khan) |
+| 🎚️ **Display toggles** | Sticky pronunciation on/off and meaning on/off switches, remembered between visits (Qaida pages show pronunciation only) |
 | 🎙️ **Record & compare** | Record your own voice on any ayah/line and play it back |
 | 📈 **Progress** | Streak, completed lessons, bookmarks — stored locally, optionally synced with Supabase magic-link sign-in |
 | 📴 **Offline mode (PWA)** | Service worker precaches the app shell and all 30 Qaida letter recordings; pages, API responses and audio you've already opened keep working without internet (stale-while-revalidate) |
-| 🔖 **Continue where you left off** | Opening or playing a surah saves your exact position — the home page shows a “যেখানে ছিলেন সেখান থেকে পড়ুন” card that jumps back to that ayah |
+| 🔖 **Continue where you left off** | Opening or playing a surah saves your exact position — the home page shows a "continue where you left off" card that jumps back to that ayah |
 | 🗂️ **Bookmarks + notes** | Save any ayah with the 🔖 button, attach your own note, and find everything again in the saved list on the home page |
 | ☀️ **Daily ayah** | A new ayah with Bangla meaning every day on the home page, loaded live from the Quran.com API; tap it to open the full surah |
-| 🌈 **Tajweed colour coding** | Coloured tajweed text with a small legend — কলকলা, গুন্নাহ, ইখফা, ইদগাম, ইকলাব, মাদ্দ — parsed from the AlQuran.cloud `quran-tajweed` edition |
+| 🌈 **Tajweed colour coding** | Coloured tajweed text with a small legend — qalqalah, gunnah, ikhfa, idgham, iqlab, madd — parsed from the AlQuran.cloud `quran-tajweed` edition |
 | 🏆 **Quiz progress + certificate** | Overall Qaida progress bar, per-quiz question progress, and a downloadable certificate PNG with your name when all lessons are complete |
-| 🔎 **Search by Bangla meaning** | “অর্থ খুঁজুন” tab on the Quran page — search the Bangla translation via the Quran.com search API and jump straight to the matching ayah |
+| 🔎 **Search by Bangla meaning** | "search by meaning" tab on the Quran page — search the Bangla translation via the Quran.com search API and jump straight to the matching ayah |
 | 🎧 **7 reciters** | Choose your qari — Mishary Rashid al-Afasy, Abdul Rahman Al-Sudais, Abu Bakr al-Shatri, Hani ar-Rifai, Mahmoud Khalil Al-Husary, Mohamed Siddiq El-Minshawi and Abdul Baset Abdul Samad (word-highlight timing stays on for Al-Afasy) |
 | 🔠 **Arabic font-size slider** | 0.8×–1.6× slider in the reader toolbar, applied to Arabic words and tajweed text and remembered between visits |
-| 🎯 **Para daily target** | Pick a 10/15/30/60-day plan on the home page — today's para, progress bar and a “পড়া শেষ” tick to keep a Ramadan-style routine |
+| 🎯 **Para daily target** | Pick a 10/15/30/60-day plan on the home page — today's para, progress bar and a "done reading" tick to keep a Ramadan-style routine |
 | 🔗 **Share preview + install** | 1200×630 Open Graph / Twitter preview image, so shared links show a proper card on Facebook/WhatsApp; web app manifest + icons let phones install it to the home screen like an app |
 | 🎨 **Islamic theme** | Bright teal gradient, mosque dome/minaret silhouette, white rounded cards, mint icon tiles, girih geometry, glass toolbar, smooth animations, skeleton loading, light + dark mode, mobile-friendly |
 
@@ -169,7 +169,7 @@ with attribution shown in the app:
 | Content | Source |
 | --- | --- |
 | Arabic text (IndoPak script), word data | [Quran.com API](https://api.quran.com/api/v4) (Quran Foundation / Tanzil) |
-| Bangla translation | মুহিউদ্দীন খান, via Quran.com API |
+| Bangla translation | Muhiuddin Khan, via Quran.com API |
 | Recitation audio | 7 reciters (Al-Afasy, Al-Sudais, al-Shatri, ar-Rifai, Al-Husary, El-Minshawi, Abdul Baset), per-ayah + per-word files via Quran.com |
 | Tajweed colour coding | [AlQuran.cloud](https://alquran.cloud) `quran-tajweed` edition |
 | Bangla pronunciation | Helper generated from Quran.com Latin transliteration — not a substitute for listening to the qari |
@@ -180,7 +180,7 @@ with attribution shown in the app:
 
 ✦ ✦ ✦
 
-*ধাপে ধাপে কুরআন পড়া শিখুন — আজ থেকেই শুরু করি।*
+*Learn to read the Quran step by step — start today.*
 
 </div>
 
