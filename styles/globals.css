@@ -428,3 +428,17 @@ h1{line-height:1.25}h2{line-height:1.35}
 .return-to-active:hover{transform:translateX(-50%) translateY(-2px)}
 .return-to-active:active{transform:translateX(-50%) scale(.97)}
 @keyframes returnIn{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%)}}
+
+/* Tajweed colour coding */
+.tj-h,.tj-s{color:#9aa3a8}
+.tj-l{color:#e08a00}
+.tj-n,.tj-p{color:#2e9e5b}
+.tj-m,.tj-o{color:#1b7a43;font-weight:700}
+.tj-q{color:#d6336c;font-weight:700}
+.tj-c,.tj-f{color:#7b5ea7}
+.tj-w,.tj-a,.tj-u,.tj-d,.tj-b{color:#1971c2}
+.tj-i{color:#e8590c}
+.tj-g{color:#c2255c}
+.tajweed-legend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.72rem;opacity:.85;margin:-.4rem 0 .8rem}
+.progress-track{height:10px;border-radius:999px;background:rgba(0,122,92,.15);overflow:hidden}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#00c389,#007a5c);transition:width .5s ease}
