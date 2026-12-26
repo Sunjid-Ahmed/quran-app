@@ -6,11 +6,13 @@ import {
   fetchTajweedBySurah,
   fetchChapterAudioWithSegments,
   fetchAyahAudio,
+  RECITERS,
 } from "../lib/quranApi";
 import AyahRow from "./AyahRow";
 import DisplayToggles, { useDisplayPrefs } from "./DisplayToggles";
 import { useAudio } from "./AudioProvider";
 import { useActiveLineScroll, ReturnToActiveButton } from "./ActiveLineScroll";
+import { saveLastRead } from "../lib/lastRead";
 
 // Playback itself lives in the global AudioProvider (single <audio>
 // element above the page tree), so a surah keeps playing — with the top
@@ -63,17 +65,28 @@ export default function SurahReader({
         verseNumber: v.verseNumber,
         url: ayahAudio[v.verseKey] || null,
         startMs: segments[v.verseKey]?.startMs || 0,
-        segments: segments[v.verseKey]?.segments || [],
+        segments: prefs.reciterId === 7 ? segments[v.verseKey]?.segments || [] : [],
         words: v.words,
       })),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [verses, ayahAudio, segments, queueId, chapterNumber, returnHref]);
+  }, [verses, ayahAudio, segments, queueId, chapterNumber, returnHref, prefs.reciterId]);
 
   const isThisQueue = audio.now?.queueId === queueId;
   const currentVerseKey = isThisQueue ? audio.now.verseKey : null;
   const activeWordIndex = isThisQueue ? audio.now.activeWordIndex : null;
   const isPlaying = isThisQueue && audio.isPlaying;
+
+  const firstReciterRef = useRef(prefs.reciterId);
+  useEffect(() => {
+    if (firstReciterRef.current === prefs.reciterId || !chapterNumber) return;
+    firstReciterRef.current = prefs.reciterId;
+    let active = true;
+    fetchAyahAudio(chapterNumber, prefs.reciterId)
+      .then((map) => { if (active) setAyahAudio(map); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [prefs.reciterId, chapterNumber]);
 
   // Bangla name can arrive after playback started — keep mini player fresh.
   useEffect(() => {
@@ -90,7 +103,7 @@ export default function SurahReader({
       fetchChapterVerses(chapterNumber),
       fetchTajweedBySurah(chapterNumber),
       fetchChapterAudioWithSegments(chapterNumber).catch(() => null), // timing only
-      fetchAyahAudio(chapterNumber),
+      fetchAyahAudio(chapterNumber, prefs.reciterId),
     ])
       .then(([v, tajweed, chapterAudio, ayahAudioMap]) => {
         if (!active) return;
@@ -111,6 +124,18 @@ export default function SurahReader({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chapterNumber]);
+
+  useEffect(() => {
+    if (!verses?.length) return;
+    saveLastRead({
+      href: returnHref,
+      chapterNumber,
+      nameBn: nameBn || `সূরা ${chapterNumber}`,
+      verseKey: currentVerseKey || verses[0].verseKey,
+      verseNumber: currentVerseKey ? Number(currentVerseKey.split(":")[1]) : verses[0].verseNumber,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [verses, currentVerseKey]);
 
   // ---- Auto line-wise scroll -------------------------------------------
   // Keeps the active ayah centred; manual scroll pauses only briefly,
@@ -190,6 +215,18 @@ export default function SurahReader({
               </select>
             </label>
             <label className="flex items-center gap-1">
+              ক্বারী:
+              <select
+                value={prefs.reciterId}
+                onChange={(e) => prefs.setReciterId(Number(e.target.value))}
+                className="border rounded px-2 py-1 bg-transparent max-w-[170px]"
+              >
+                {RECITERS.map((r) => (
+                  <option key={r.id} value={r.id}>{r.nameBn}</option>
+                ))}
+              </select>
+            </label>
+            <label className="flex items-center gap-1">
               পুনরাবৃত্তি:
               <select
                 value={audio.repeatCount}
@@ -201,6 +238,16 @@ export default function SurahReader({
                 <option value={5}>৫ বার</option>
                 <option value={10}>১০ বার</option>
               </select>
+            </label>
+            <label className="flex items-center gap-1">
+              হরফের আকার
+              <input
+                type="range" min="0.8" max="1.6" step="0.1"
+                value={prefs.fontScale}
+                onChange={(e) => prefs.setFontScale(Number(e.target.value))}
+                className="w-24 accent-teal"
+                aria-label="আরবি হরফের আকার"
+              />
             </label>
             <label className="flex items-center gap-1">
               <input type="checkbox" checked={audio.slow} onChange={(e) => audio.setSlow(e.target.checked)} />
@@ -223,6 +270,17 @@ export default function SurahReader({
           </div>
           </DisplayToggles>
 
+          {scriptMode === "tajweed" && (
+            <div className="tajweed-legend">
+              <span><span className="tj tj-q">■</span> কলকলা</span>
+              <span><span className="tj tj-g">■</span> গুন্নাহ</span>
+              <span><span className="tj tj-f">■</span> ইখফা</span>
+              <span><span className="tj tj-a">■</span> ইদগাম</span>
+              <span><span className="tj tj-i">■</span> ইকলাব</span>
+              <span><span className="tj tj-n">■</span> মাদ্দ</span>
+              <span><span className="tj tj-h">■</span> হামযাতুল ওয়াসল</span>
+            </div>
+          )}
           {verses.map((ayah) => (
             <AyahRow
               key={ayah.verseKey}
@@ -237,6 +295,9 @@ export default function SurahReader({
               isPaused={!isPlaying && currentVerseKey === ayah.verseKey && !audio.ended}
               onPlayAyah={() => audio.toggleAyah(queue, ayah.verseKey)}
               onPlayWord={(pos) => audio.playWord(queue, ayah.verseKey, pos)}
+              surahNameBn={nameBn || `সূরা ${chapterNumber}`}
+              href={returnHref}
+              fontScale={prefs.fontScale}
             />
           ))}
 

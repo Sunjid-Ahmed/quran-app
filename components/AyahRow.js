@@ -1,4 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { tajweedToHtml } from "../lib/tajweed";
+import { loadBookmarks, toggleBookmark, setBookmarkNote, onBookmarksChange } from "../lib/bookmarks";
 import { latinToBanglaPronunciation, ayahBanglaPronunciation } from "../lib/banglaPronunciation";
 
 export default function AyahRow({
@@ -13,7 +15,16 @@ export default function AyahRow({
   showMeaning = true,
   isPlaying = false,
   isPaused = false,
+  surahNameBn = "",
+  href = "",
+  fontScale = 1,
 }) {
+  const [bookmark, setBookmark] = useState(null);
+  useEffect(() => {
+    const sync = () => setBookmark(loadBookmarks().find((b) => b.verseKey === ayah.verseKey) || null);
+    sync();
+    return onBookmarksChange(sync);
+  }, [ayah.verseKey]);
   const [recording, setRecording] = useState(false);
   const [recordedUrl, setRecordedUrl] = useState(null);
   const mediaRecorderRef = useRef(null);
@@ -59,8 +70,9 @@ export default function AyahRow({
 
         {scriptMode === "tajweed" ? (
           <div
-            className="arabic-text text-3xl leading-loose flex-1 text-right"
-            dangerouslySetInnerHTML={{ __html: tajweedHtml || ayah.textIndopak }}
+            className="arabic-text leading-loose flex-1 text-right"
+            style={{ fontSize: `${1.875 * fontScale}rem` }}
+            dangerouslySetInnerHTML={{ __html: tajweedHtml ? tajweedToHtml(tajweedHtml) : ayah.textIndopak }}
           />
         ) : (
           <div className="flex-1 flex flex-wrap justify-end gap-x-2 gap-y-2" dir="rtl">
@@ -68,7 +80,8 @@ export default function AyahRow({
               <span key={w.position} className="flex flex-col items-center">
                 <button
                   onClick={() => onPlayWord(w.position)}
-                  className={`word-btn arabic-text text-3xl leading-loose rounded-lg px-1 ${
+                  style={{ fontSize: `${1.875 * fontScale}rem` }}
+                  className={`word-btn arabic-text leading-loose rounded-lg px-1 ${
                     isActiveAyah && activeWordIndex === w.position
                       ? "bg-gold text-ink dark:bg-gold dark:text-ink"
                       : ""
@@ -121,7 +134,23 @@ export default function AyahRow({
           {recording ? "■ থামান" : "🎙 আমার কণ্ঠ রেকর্ড করুন"}
         </button>
         {recordedUrl && <audio controls src={recordedUrl} className="h-8" />}
+        <button
+          onClick={() => toggleBookmark({ verseKey: ayah.verseKey, verseNumber: ayah.verseNumber, surahNameBn, href })}
+          className={`px-3 py-1.5 rounded-full text-sm border ${bookmark ? "bg-gold text-ink border-gold font-semibold" : "border-teal/40 dark:border-gold-soft/40"}`}
+          aria-pressed={!!bookmark}
+        >
+          {bookmark ? "🔖 সেভ করা" : "🔖 সেভ করুন"}
+        </button>
       </div>
+      {bookmark && (
+        <textarea
+          value={bookmark.note}
+          onChange={(e) => setBookmarkNote(ayah.verseKey, e.target.value)}
+          placeholder="আমার নোট লিখুন…"
+          rows={2}
+          className="mt-3 w-full rounded-2xl border border-teal/30 dark:border-gold-soft/30 bg-white/70 dark:bg-white/5 px-3 py-2 text-sm outline-none focus:border-gold"
+        />
+      )}
     </div>
   );
 }

@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 const KEYS = {
   pronunciation: "qaida-show-pronunciation",
   meaning: "qaida-show-meaning",
+  reciter: "quran-reciter-id",
+  fontScale: "quran-font-scale",
 };
 const EVENT = "qaida-display-prefs";
 
@@ -19,11 +21,17 @@ function read(key) {
 export function useDisplayPrefs() {
   const [showPronunciation, setShowPronunciationState] = useState(true);
   const [showMeaning, setShowMeaningState] = useState(true);
+  const [reciterId, setReciterIdState] = useState(7);
+  const [fontScale, setFontScaleState] = useState(1);
 
   useEffect(() => {
     const sync = () => {
       setShowPronunciationState(read(KEYS.pronunciation));
       setShowMeaningState(read(KEYS.meaning));
+      try {
+        setReciterIdState(Number(window.localStorage.getItem(KEYS.reciter)) || 7);
+        setFontScaleState(Number(window.localStorage.getItem(KEYS.fontScale)) || 1);
+      } catch {}
     };
     sync();
     window.addEventListener(EVENT, sync);
@@ -42,9 +50,19 @@ export function useDisplayPrefs() {
     window.dispatchEvent(new Event(EVENT));
   }
 
+  function setValue(key, value, setter) {
+    setter(value);
+    try { window.localStorage.setItem(key, String(value)); } catch {}
+    window.dispatchEvent(new Event(EVENT));
+  }
+
   return {
     showPronunciation,
     showMeaning,
+    reciterId,
+    setReciterId: (v) => setValue(KEYS.reciter, v, setReciterIdState),
+    fontScale,
+    setFontScale: (v) => setValue(KEYS.fontScale, v, setFontScaleState),
     setShowPronunciation: (v) => set(KEYS.pronunciation, v, setShowPronunciationState),
     setShowMeaning: (v) => set(KEYS.meaning, v, setShowMeaningState),
   };

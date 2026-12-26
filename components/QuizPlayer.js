@@ -31,6 +31,9 @@ export default function QuizPlayer({ quiz, onFinish }) {
       <div className="text-xs opacity-60 mb-2">
         প্রশ্ন {index + 1} / {quiz.length}
       </div>
+      <div className="progress-track mb-4">
+        <div className="progress-fill" style={{ width: `${Math.round(((index + (selected !== null ? 1 : 0)) / quiz.length) * 100)}%` }} />
+      </div>
       <div className="font-semibold mb-4 arabic-text text-xl text-left" dir="auto">
         {question.questionBn}
       </div>
