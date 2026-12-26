@@ -1,0 +1,14 @@
+{
+  "name": "Quran App — কুরআন শিক্ষা",
+  "short_name": "Quran App",
+  "description": "ধাপে ধাপে কুরআন পড়া শিখুন — কায়দা, আম্মা পারা ও সম্পূর্ণ কুরআন, বাংলা উচ্চারণ, অর্থ ও ক্বারীর অডিওসহ।",
+  "lang": "bn",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e6f7f1",
+  "theme_color": "#007a5c",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
