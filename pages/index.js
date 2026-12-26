@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import { loadProgress } from "../lib/syncProgress";
 import { useAuth } from "../components/AuthContext";
 import { qaidaLessons } from "../data/qaidaData";
+import { loadLastRead } from "../lib/lastRead";
+import { loadBookmarks, onBookmarksChange } from "../lib/bookmarks";
+import DailyAyah from "../components/DailyAyah";
+import ParaTarget from "../components/ParaTarget";
 
 // Mosque dome + minaret silhouette along the hero's bottom edge,
 // like the reference design. Pure SVG, darker teal on the gradient.
@@ -63,15 +67,22 @@ function QuranIcon() {
 
 export default function Home() {
   const [progress, setProgress] = useState(null);
+  const [lastRead, setLastRead] = useState(null);
+  const [bookmarks, setBookmarks] = useState([]);
   const { user } = useAuth();
 
   useEffect(() => {
+    setLastRead(loadLastRead());
+    const syncBookmarks = () => setBookmarks(loadBookmarks());
+    syncBookmarks();
+    const offBookmarks = onBookmarksChange(syncBookmarks);
     let active = true;
     loadProgress(user?.id).then((p) => {
       if (active) setProgress(p);
     });
     return () => {
       active = false;
+      offBookmarks();
     };
   }, [user?.id]);
 
@@ -103,6 +114,22 @@ export default function Home() {
         </div>
       </div>
 
+      <DailyAyah />
+      <ParaTarget />
+
+      {lastRead && (
+        <Link
+          href={`${lastRead.href}#ayah-${lastRead.verseKey}`}
+          className="islamic-card card-hover rounded-3xl border border-teal/30 dark:border-gold-soft/30 p-4 mb-4 flex items-center justify-between"
+        >
+          <span>
+            <span className="block text-xs opacity-70">যেখানে ছিলেন সেখান থেকে পড়ুন</span>
+            <span className="block font-semibold">{lastRead.nameBn} · আয়াত {lastRead.verseNumber}</span>
+          </span>
+          <span className="px-3 py-1.5 rounded-full bg-teal text-parchment dark:bg-gold dark:text-ink text-sm">▶ চালিয়ে যান</span>
+        </Link>
+      )}
+
       <div className="grid grid-cols-3 gap-3 stagger">
         <Link href="/qaida" className="module-card module-card-primary">
           <span className="module-icon"><QaidaIcon /></span>
@@ -120,6 +147,21 @@ export default function Home() {
           <span className="module-card-sub">সূরা, বিষয় বা পারা অনুসারে</span>
         </Link>
       </div>
+
+      {bookmarks.length > 0 && (
+        <div className="mt-5">
+          <h2 className="font-semibold mb-2">🔖 সেভ করা আয়াত</h2>
+          <div className="grid gap-2">
+            {bookmarks.map((b) => (
+              <Link key={b.verseKey} href={`${b.href}#ayah-${b.verseKey}`}
+                className="islamic-card card-hover rounded-2xl border border-teal/25 dark:border-gold-soft/25 p-3">
+                <span className="font-semibold">{b.surahNameBn} · আয়াত {b.verseNumber}</span>
+                {b.note && <span className="block text-sm opacity-70 mt-1">{b.note}</span>}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
     </div>
   );

@@ -2,11 +2,17 @@ import Head from "next/head";
 import "../styles/globals.css";
 import Layout from "../components/Layout";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 import { AuthProvider } from "../components/AuthContext";
 import { AudioProvider } from "../components/AudioProvider";
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  }, []);
   return (
     <>
       <Head>
