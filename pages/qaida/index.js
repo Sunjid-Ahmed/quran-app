@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { qaidaLessons } from "../../data/qaidaData";
 import { loadProgress, isLessonUnlocked } from "../../lib/syncProgress";
 import { useAuth } from "../../components/AuthContext";
+import Certificate from "../../components/Certificate";
 
 export default function QaidaList() {
   const [progress, setProgress] = useState(null);
@@ -23,6 +24,16 @@ export default function QaidaList() {
   return (
     <div>
       <h1 className="text-xl font-semibold mb-4">কায়দা — পাঠসমূহ</h1>
+      <div className="mb-4">
+        <div className="flex justify-between text-sm mb-1">
+          <span>সার্বিক অগ্রগতি</span>
+          <span className="font-semibold">{progress.completedLessonIds.length} / {qaidaLessons.length} পাঠ</span>
+        </div>
+        <div className="progress-track">
+          <div className="progress-fill" style={{ width: `${Math.round((progress.completedLessonIds.length / qaidaLessons.length) * 100)}%` }} />
+        </div>
+      </div>
+      <Certificate completed={progress.completedLessonIds.length} total={qaidaLessons.length} />
       <div className="grid gap-3 stagger">
         {qaidaLessons.map((lesson) => {
           const unlocked = isLessonUnlocked(progress, lesson.id);
