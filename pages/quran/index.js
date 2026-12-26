@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { fetchAllChapters, fetchJuzList } from "../../lib/quranApi";
+import { fetchAllChapters, fetchJuzList, searchBanglaMeaning } from "../../lib/quranApi";
 import { TOPIC_COLLECTIONS } from "../../data/topicCollections";
 
 const TABS = [
   { id: "surah", label: "সূরা অনুসারে" },
   { id: "topic", label: "বিষয় অনুসারে" },
   { id: "juz", label: "পারা অনুসারে" },
+  { id: "search", label: "অর্থ খুঁজুন" },
 ];
 
 function SurahCard({ c, juz }) {
@@ -39,6 +40,23 @@ export default function QuranHome() {
   const [error, setError] = useState(null);
   const [query, setQuery] = useState("");
   const [place, setPlace] = useState("all"); // all | makkah | madinah
+  const [meaningQuery, setMeaningQuery] = useState("");
+  const [meaningResults, setMeaningResults] = useState(null);
+  const [searching, setSearching] = useState(false);
+
+  async function runMeaningSearch(e) {
+    e.preventDefault();
+    const q = meaningQuery.trim();
+    if (!q) return;
+    setSearching(true);
+    try {
+      setMeaningResults(await searchBanglaMeaning(q));
+    } catch {
+      setMeaningResults([]);
+    } finally {
+      setSearching(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -161,6 +179,40 @@ export default function QuranHome() {
               </div>
             </section>
           ))}
+        </div>
+      )}
+
+      {tab === "search" && (
+        <div>
+          <form onSubmit={runMeaningSearch} className="flex gap-2 mb-3">
+            <input
+              value={meaningQuery}
+              onChange={(e) => setMeaningQuery(e.target.value)}
+              placeholder="বাংলা অর্থে খুঁজুন — যেমন: ধৈর্য, দয়া, জান্নাত"
+              className="flex-1 min-w-[200px] rounded-full border border-teal/30 dark:border-gold-soft/30 bg-white/70 dark:bg-white/5 px-4 py-2 text-sm outline-none focus:border-gold"
+            />
+            <button type="submit" className="px-4 py-2 rounded-full bg-teal text-parchment dark:bg-gold dark:text-ink text-sm font-semibold">
+              {searching ? "খুঁজছি…" : "খুঁজুন"}
+            </button>
+          </form>
+          {meaningResults && meaningResults.length === 0 && !searching && (
+            <p className="text-sm opacity-70">কিছু পাওয়া যায়নি — অন্য শব্দে খুঁজে দেখুন।</p>
+          )}
+          <div className="grid gap-2">
+            {(meaningResults || []).map((r) => {
+              const [surah, ayah] = r.verseKey.split(":");
+              return (
+                <Link key={r.verseKey} href={`/quran/${surah}#ayah-${r.verseKey}`}
+                  className="islamic-card card-hover rounded-2xl border border-teal/25 dark:border-gold-soft/25 p-3">
+                  <span className="block text-xs opacity-60 mb-1">
+                    {byNumber[surah]?.nameBn || `সূরা ${surah}`} · আয়াত {ayah}
+                  </span>
+                  <span className="arabic-text block text-xl leading-loose text-right" dir="rtl">{r.text}</span>
+                  <span className="block text-sm mt-1" dir="auto" dangerouslySetInnerHTML={{ __html: r.translationHtml }} />
+                </Link>
+              );
+            })}
+          </div>
         </div>
       )}
 
