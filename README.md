@@ -25,6 +25,14 @@ meaning, and progress that syncs across devices.
 
 ---
 
+## 🎬 Demo
+
+📹 **Demo video:** _Coming soon — replace this placeholder with the demo video link._
+
+<!-- TODO: Replace the placeholder above with the demo video URL -->
+
+---
+
 ## 📸 Screenshots
 
 <table>
