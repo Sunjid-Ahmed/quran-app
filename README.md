@@ -27,9 +27,9 @@ meaning, and progress that syncs across devices.
 
 ## 🎬 Demo
 
-<video controls width="720" src="https://raw.githubusercontent.com/Sunjid-Ahmed/quran-app/refs/heads/main/docs/432e31ba7e934b38d51a1d8567bac92c0a1cb73f43fad18a741941274f219eb2.mp4"></video>
+https://github.com/user-attachments/assets/dce3ce9e-08eb-4e6a-b7e8-d3ec39b8eded
 
-📹 [Watch the demo video](https://raw.githubusercontent.com/Sunjid-Ahmed/quran-app/refs/heads/main/docs/432e31ba7e934b38d51a1d8567bac92c0a1cb73f43fad18a741941274f219eb2.mp4)
+
 
 
 
